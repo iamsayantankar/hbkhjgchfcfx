@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>মাঠের ক্রিকেট, সুস্থ জীবন</title>
+<meta name="claude:search" content="A single-page Bengali wellness site about the health benefits of playing real, physical cricket on the field. It explains how batting, bowling, fielding and wicketkeeping build the heart, muscles, reflexes, balance and mental wellbeing, with cricket-specific stats, a breakdown by player role, and safety tips. Looks like a sporty editorial landing page with a green pitch hero and a leather-ball motif. No sign-up or call-to-action." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* Layout: a green-pitch hero, then centered editorial column — stat strip, benefit grid,
+     role breakdown and safety notes — built from cricket tokens (leather red, pitch green, willow tan). */
+  :root {
+    --bg: #f2f5ec;
+    --surface: #ffffff;
+    --surface-2: #f7faf1;
+    --ink: #17231a;
+    --muted: #566a52;
+    --line: #dde5d1;
+    --accent: #c23b2b;        /* cricket-ball leather red */
+    --accent-soft: rgba(194, 59, 43, 0.10);
+    --field: #2f7a43;         /* pitch / grass green */
+    --field-soft: rgba(47, 122, 67, 0.12);
+    --willow: #bf9f63;        /* bat willow tan */
+    --field-deep-1: #1f5a32;
+    --field-deep-2: #27683a;
+    --on-field: #f4f8ee;
+    --shadow: 0 1px 2px rgba(23, 35, 26, 0.05), 0 12px 32px -18px rgba(23, 35, 26, 0.35);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #10170f;
+      --surface: #19211611;
+      --surface: #192116;
+      --surface-2: #1f2a1c;
+      --ink: #eef3e7;
+      --muted: #a3b59b;
+      --line: #2c3a29;
+      --accent: #e3584a;
+      --accent-soft: rgba(227, 88, 74, 0.14);
+      --field: #58b073;
+      --field-soft: rgba(88, 176, 115, 0.14);
+      --willow: #d4b878;
+      --field-deep-1: #163f24;
+      --field-deep-2: #1d5230;
+      --on-field: #f1f6ea;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 40px -20px rgba(0, 0, 0, 0.7);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #10170f;
+    --surface: #192116;
+    --surface-2: #1f2a1c;
+    --ink: #eef3e7;
+    --muted: #a3b59b;
+    --line: #2c3a29;
+    --accent: #e3584a;
+    --accent-soft: rgba(227, 88, 74, 0.14);
+    --field: #58b073;
+    --field-soft: rgba(88, 176, 115, 0.14);
+    --willow: #d4b878;
+    --field-deep-1: #163f24;
+    --field-deep-2: #1d5230;
+    --on-field: #f1f6ea;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 40px -20px rgba(0, 0, 0, 0.7);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .num {
+    font-family: 'Anek Bangla', 'Hind Siliguri', system-ui, sans-serif;
+    text-wrap: balance;
+    line-height: 1.25;
+    margin: 0;
+  }
+  p { margin: 0; }
+  .wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+
+  /* ---------- Hero: the pitch ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    color: var(--on-field);
+    background:
+      radial-gradient(130% 120% at 70% -10%, rgba(255,255,255,0.10), transparent 55%),
+      repeating-linear-gradient(90deg, var(--field-deep-1) 0 44px, var(--field-deep-2) 44px 88px);
+    border-bottom: 3px solid var(--accent);
+  }
+  .hero::after {
+    /* crease / pitch line */
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 46%;
+    background: linear-gradient(to top, rgba(0,0,0,0.28), transparent);
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.4fr 0.9fr;
+    gap: 2.5rem;
+    align-items: center;
+    padding: clamp(3.2rem, 7vw, 6rem) 0 clamp(3.5rem, 7vw, 6rem);
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--on-field);
+    background: rgba(0,0,0,0.22);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    margin-bottom: 1.4rem;
+  }
+  .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(194,59,43,0.3); }
+  .hero h1 {
+    font-size: clamp(2.3rem, 6vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .hero h1 .rb { color: #ff9d8f; }
+  .hero .lead {
+    margin-top: 1.25rem;
+    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+    max-width: 34ch;
+    color: #e9f1e2;
+    font-weight: 400;
+  }
+  .hero-art { display: flex; justify-content: center; }
+  .ball { width: clamp(150px, 26vw, 230px); height: auto; filter: drop-shadow(0 24px 30px rgba(0,0,0,0.45)); }
+  .ball .spin { transform-origin: 100px 100px; animation: spin 26s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ---------- Section shell ---------- */
+  section { padding: clamp(3rem, 6vw, 5rem) 0; }
+  .sec-head { max-width: 56ch; margin-bottom: 2.2rem; }
+  .kicker {
+    font-family: 'Anek Bangla', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .sec-head h2 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); font-weight: 700; }
+  .sec-head p { margin-top: 0.85rem; color: var(--muted); font-size: 1.08rem; }
+
+  /* ---------- Stat strip ---------- */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-top: -3.4rem;
+    position: relative;
+    z-index: 3;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 1.25rem 1.3rem;
+    box-shadow: var(--shadow);
+  }
+  .stat .num {
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    font-weight: 800;
+    color: var(--field);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+  .stat .num small { font-size: 0.55em; font-weight: 600; color: var(--muted); }
+  .stat .lbl { margin-top: 0.4rem; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+
+  /* ---------- Benefit cards ---------- */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 1.6rem 1.5rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--field); }
+  .ic {
+    width: 46px; height: 46px; border-radius: 12px;
+    display: grid; place-items: center;
+    background: var(--field-soft); color: var(--field);
+    margin-bottom: 1rem;
+  }
+  .ic svg { width: 24px; height: 24px; }
+  .card h3 { font-size: 1.22rem; font-weight: 700; margin-bottom: 0.45rem; }
+  .card p { color: var(--muted); font-size: 1rem; }
+
+  /* ---------- Roles ---------- */
+  .roles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+  .role {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.1rem;
+    align-items: start;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 14px;
+    padding: 1.3rem 1.4rem;
+  }
+  .role .tag {
+    font-family: 'Anek Bangla', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    color: var(--willow);
+    letter-spacing: 0.04em;
+    display: none;
+  }
+  .role h3 { font-size: 1.15rem; font-weight: 700; }
+  .role h3 .pct { color: var(--accent); font-weight: 700; }
+  .role p { margin-top: 0.35rem; color: var(--muted); font-size: 0.98rem; }
+
+  /* ---------- Safety ---------- */
+  .safety-wrap {
+    background:
+      radial-gradient(120% 140% at 100% 0%, var(--field-soft), transparent 60%),
+      var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: clamp(1.8rem, 4vw, 2.8rem);
+    box-shadow: var(--shadow);
+  }
+  .safety { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.3rem 2rem; }
+  .safety li { display: grid; grid-template-columns: auto 1fr; gap: 0.9rem; align-items: start; }
+  .chk {
+    flex: none; width: 30px; height: 30px; border-radius: 9px;
+    background: var(--accent-soft); color: var(--accent);
+    display: grid; place-items: center; margin-top: 2px;
+  }
+  .chk svg { width: 17px; height: 17px; }
+  .safety li h3 { font-size: 1.05rem; font-weight: 700; }
+  .safety li p { color: var(--muted); font-size: 0.97rem; margin-top: 0.15rem; }
+
+  /* ---------- Closing ---------- */
+  .closing { text-align: center; padding-bottom: 1rem; }
+  .quote {
+    font-family: 'Anek Bangla', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    letter-spacing: -0.01em;
+    max-width: 20ch;
+    margin: 0 auto;
+  }
+  .quote .hl { color: var(--accent); }
+  .closing p { margin-top: 1rem; color: var(--muted); max-width: 48ch; margin-inline: auto; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 2rem 0 2.6rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  footer .seam { display: inline-block; margin: 0 0.5rem; color: var(--willow); }
+  .note { font-size: 0.82rem; opacity: 0.85; margin-top: 0.6rem; }
+
+  @media (max-width: 860px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 1.8rem; }
+    .hero-art { order: -1; justify-content: flex-start; }
+    .ball { width: 140px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .roles { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 540px) {
+    body { font-size: 16px; }
+    .stats { grid-template-columns: 1fr 1fr; margin-top: -2.4rem; }
+    .grid { grid-template-columns: 1fr; }
+    .safety { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ball .spin { animation: none; }
+    .card { transition: none; }
+  }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot"></span>মাঠের খেলা · সুস্থ শরীর</span>
+        <h1>ব্যাট-বলের প্রতিটি দৌড়ে <span class="rb">লুকিয়ে থাকে</span> সুস্থতার গল্প</h1>
+        <p class="lead">সত্যিকারের ক্রিকেট শুধু খেলা নয় — ২২ গজের মাঠে ছুটে চলা, বল করা আর ক্যাচ ধরার প্রতিটি মুহূর্ত শরীর ও মনকে রাখে সচল, শক্ত আর তরতাজা।</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg class="ball" viewBox="0 0 200 200" role="img" aria-label="ক্রিকেট বল">
+          <defs>
+            <radialGradient id="g" cx="38%" cy="32%" r="80%">
+              <stop offset="0%" stop-color="#e6655a"/>
+              <stop offset="45%" stop-color="#c23b2b"/>
+              <stop offset="100%" stop-color="#7d1d13"/>
+            </radialGradient>
+          </defs>
+          <g class="spin">
+            <circle cx="100" cy="100" r="90" fill="url(#g)"/>
+            <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(0,0,0,0.25)" stroke-width="2"/>
+            <ellipse cx="100" cy="100" rx="90" ry="30" fill="none" stroke="#f3e2c0" stroke-width="3.5" opacity="0.95"/>
+            <g stroke="#f3e2c0" stroke-width="2.4" stroke-linecap="round" opacity="0.95">
+              <path d="M18 88 l12 5"/><path d="M18 112 l12 -5"/>
+              <path d="M40 78 l11 6"/><path d="M40 122 l11 -6"/>
+              <path d="M66 72 l10 6"/><path d="M66 128 l10 -6"/>
+              <path d="M96 70 l9 6"/><path d="M96 130 l9 -6"/>
+              <path d="M126 71 l9 6"/><path d="M126 129 l9 -6"/>
+              <path d="M152 76 l10 6"/><path d="M152 124 l10 -6"/>
+              <path d="M172 85 l10 5"/><path d="M172 115 l10 -5"/>
+            </g>
+            <ellipse cx="72" cy="66" rx="26" ry="12" fill="rgba(255,255,255,0.18)" transform="rotate(-24 72 66)"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- STAT STRIP -->
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat">
+        <div class="num">~৩৫০<small> ক্যালরি</small></div>
+        <div class="lbl">প্রতি ঘণ্টা সক্রিয় খেলায় পোড়ে — হাঁটা-দৌড়-থ্রোয়ের মিশেলে</div>
+      </div>
+      <div class="stat">
+        <div class="num">২২<small> গজ</small></div>
+        <div class="lbl">দুই উইকেটের মাঝে পিচ — প্রতিটি রানে ঝটপট স্প্রিন্ট</div>
+      </div>
+      <div class="stat">
+        <div class="num">~১৬০<small> গ্রাম</small></div>
+        <div class="lbl">শক্ত চামড়ার বল — তীক্ষ্ণ চোখ আর দ্রুত রিফ্লেক্সের দাবি</div>
+      </div>
+      <div class="stat">
+        <div class="num">১১<small> জন</small></div>
+        <div class="lbl">এক দল — যেখানে প্রতিটি রান দলগত পরিশ্রমের ফসল</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BENEFITS -->
+  <section id="benefits">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">শরীরের জন্য</div>
+        <h2>মাঠে নামলে শরীরে যা যা ঘটে</h2>
+        <p>এক ইনিংসের মধ্যেই কাজে লাগে পুরো শরীর — হৃদযন্ত্র থেকে পায়ের পেশি, চোখ থেকে মন পর্যন্ত।</p>
+      </div>
+      <div class="grid">
+
+        <article class="card">
+          <div class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2 5 4-12 2 7h6"/></svg>
+          </div>
+          <h3>সবল হৃদযন্ত্র ও কার্ডিও</h3>
+          <p>বোলিং রান-আপ, রানের দৌড় আর ফিল্ডিং স্প্রিন্ট হৃদস্পন্দন বাড়ায়, রক্তসঞ্চালন ভালো রাখে ও স্ট্যামিনা গড়ে তোলে।</p>
+        </article>
+
+        <article class="card">
+          <div class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7l-2 2 2 2"/><path d="M18 17l2-2-2-2"/><path d="M8 9l8 6"/><path d="M16 9l-8 6"/></svg>
+          </div>
+          <h3>শক্ত পেশি ও হাড়</h3>
+          <p>ব্যাটিং শট, জোরালো থ্রো আর বোলিং কাঁধ, পা ও কোরের পেশি গড়ে তোলে; নিয়মিত সক্রিয়তা হাড়ও মজবুত রাখে।</p>
+        </article>
+
+        <article class="card">
+          <div class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/></svg>
+          </div>
+          <h3>চোখ-হাতের নিখুঁত সমন্বয়</h3>
+          <p>ঘণ্টায় বহু কিলোমিটার বেগে আসা বল পড়া ও ক্যাচ নেওয়া মস্তিষ্ক, চোখ ও হাতের প্রতিক্রিয়া দ্রুততর করে।</p>
+        </article>
+
+        <article class="card">
+          <div class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 8c3 2 11 2 14 0"/><path d="M5 16c3-2 11-2 14 0"/></svg>
+          </div>
+          <h3>ভারসাম্য ও নমনীয়তা</h3>
+          <p>শট খেলার ভঙ্গি, ঝাঁপিয়ে ফিল্ডিং আর দ্রুত দিক বদল শরীরকে রাখে নমনীয়, সুষম আর চোটপ্রতিরোধী।</p>
+        </article>
+
+        <article class="card">
+          <div class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg>
+          </div>
+          <h3>প্রশান্ত মন ও মনোযোগ</h3>
+          <p>খোলা মাঠে খেলা মানসিক চাপ কমায়; ম্যাচের একাগ্রতা ও ধৈর্য মন ভালো রাখে, ঘুম ও আত্মবিশ্বাস বাড়ায়।</p>
+        </article>
+
+        <article class="card">
+          <div class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15.5 14.5c2.5.3 4.5 2.4 4.5 5.5"/></svg>
+          </div>
+          <h3>দলগত বন্ধন ও সামাজিকতা</h3>
+          <p>একসাথে খেলা একাকীত্ব দূর করে, যোগাযোগ ও নেতৃত্বের দক্ষতা শেখায় এবং প্রতিদিনের রুটিনে আনন্দ যোগ করে।</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ROLES -->
+  <section id="roles">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">মাঠের ভূমিকা</div>
+        <h2>প্রতিটি পজিশন, আলাদা পরিশ্রম</h2>
+        <p>ক্রিকেটের সৌন্দর্য হলো — ভূমিকা যেটিই হোক, শরীর কোনো না কোনোভাবে কসরত করে।</p>
+      </div>
+      <div class="roles">
+
+        <div class="role">
+          <div>
+            <h3>ব্যাটসম্যান</h3>
+            <p>প্রতিটি রানে ২২ গজ স্প্রিন্ট, দ্রুত সিদ্ধান্ত আর শটে পুরো শরীরের সমন্বয় — পা ও কোরের শক্তির নিরন্তর পরীক্ষা।</p>
+          </div>
+        </div>
+
+        <div class="role">
+          <div>
+            <h3>ফাস্ট বোলার</h3>
+            <p>লম্বা রান-আপ ও বারবার জোরালো ডেলিভারি পুরো শরীরের কার্ডিও, কাঁধ ও পায়ের শক্তিকে একসাথে কাজে লাগায়।</p>
+          </div>
+        </div>
+
+        <div class="role">
+          <div>
+            <h3>ফিল্ডার</h3>
+            <p>হঠাৎ স্প্রিন্ট, ডাইভ আর নিখুঁত থ্রো — ক্ষিপ্রতা, প্রতিক্রিয়া আর চটজলদি শক্তি প্রয়োগের দক্ষতা গড়ে।</p>
+          </div>
+        </div>
+
+        <div class="role">
+          <div>
+            <h3>উইকেটকিপার</h3>
+            <p>প্রতি বলে বসা-ওঠা আর পাশে ঝাঁপানো — হাঁটু, পা ও রিফ্লেক্সের জন্য দিনভর চলা এক নীরব অনুশীলন।</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SAFETY -->
+  <section id="safety">
+    <div class="wrap">
+      <div class="safety-wrap">
+        <div class="sec-head" style="margin-bottom:1.8rem">
+          <div class="kicker">নিরাপদে খেলুন</div>
+          <h2>উপকার পেতে হলে মাথায় রাখুন</h2>
+        </div>
+        <ul class="safety">
+          <li>
+            <span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <div>
+              <h3>ওয়ার্ম-আপ ও স্ট্রেচিং</h3>
+              <p>খেলার আগে পেশি গরম করে নিন ও হালকা স্ট্রেচ করুন — টান লাগা বা মাংসপেশির চোট অনেকটাই এড়ানো যায়।</p>
+            </div>
+          </li>
+          <li>
+            <span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <div>
+              <h3>পানি ও বিশ্রাম</h3>
+              <p>বিশেষত গরমে পর্যাপ্ত পানি পান করুন এবং ক্লান্ত লাগলে জিরিয়ে নিন — ডিহাইড্রেশন ও হিটস্ট্রোক থেকে দূরে থাকুন।</p>
+            </div>
+          </li>
+          <li>
+            <span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <div>
+              <h3>সুরক্ষা সরঞ্জাম</h3>
+              <p>শক্ত বলের খেলায় হেলমেট, গ্লাভস, প্যাড আর গার্ড পরুন — সঠিক গিয়ার গুরুতর চোট ঠেকায়।</p>
+            </div>
+          </li>
+          <li>
+            <span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <div>
+              <h3>সঠিক কৌশল</h3>
+              <p>সঠিক ভঙ্গিতে বোলিং ও ব্যাটিং কাঁধ, কোমর ও হাঁটুর ওপর চাপ কমায় — দীর্ঘদিন নির্ভাবনায় খেলা যায়।</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="closing">
+    <div class="wrap">
+      <p class="quote">সবচেয়ে বড় জিম আসলে <span class="hl">খোলা মাঠ</span> — ব্যাট, বল আর বন্ধুরা যেখানে ফিটনেসকে বানিয়ে দেয় খেলা।</p>
+      <p>যন্ত্রে নয়, মাঠের ঘামে গড়ে ওঠে আসল শরীরচর্চা। পরের বার খেলতে নামলে মনে রাখবেন — আপনি শুধু রান করছেন না, নিজের শরীর ও মনের জন্যও খেলছেন।</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      মাঠের ক্রিকেট <span class="seam">✦</span> সুস্থ জীবন
+      <p class="note">এই পাতাটি সাধারণ সুস্থতা সম্পর্কে সচেতনতার জন্য। কোনো শারীরিক সমস্যা বা চোট থাকলে খেলা শুরুর আগে চিকিৎসকের পরামর্শ নিন।</p>
+    </div>
+  </footer>
+
+</body>
+</html>
